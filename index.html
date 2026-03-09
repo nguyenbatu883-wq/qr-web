@@ -2,73 +2,271 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Love Page</title>
+<title>3D Love Space</title>
 
 <style>
+
 body{
+margin:0;
 background:black;
 overflow:hidden;
-margin:0;
+font-family:Arial;
+perspective:1200px;
+color:white;
+
+user-select:none;
+-webkit-user-select:none;
 }
 
-.text{
+#scene{
+width:100%;
+height:100vh;
+position:absolute;
+transform-style:preserve-3d;
+}
+
+/* chữ */
+
+.word{
+
 position:absolute;
 color:#ff2a7f;
-font-size:30px;
-font-weight:bold;
-animation:fall linear infinite;
-text-shadow:0 0 10px #ff2a7f,0 0 20px #ff2a7f;
+
+text-shadow:
+0 0 6px #ff2a7f,
+0 0 12px #ff2a7f,
+0 0 25px #ff2a7f;
+
+white-space:nowrap;
+
 }
 
-@keyframes fall{
+/* tim */
+
+.heart{
+
+position:absolute;
+color:#ff2a7f;
+pointer-events:none;
+
+animation:heart 2.5s linear forwards;
+
+}
+
+@keyframes heart{
+
 0%{
-transform:translateY(-100px);
+transform:scale(.3) translateY(0);
 opacity:1;
 }
+
 100%{
-transform:translateY(100vh);
+transform:scale(1.6) translateY(-200px);
 opacity:0;
 }
-}
-</style>
 
+}
+
+/* sao băng */
+
+.star{
+
+position:absolute;
+
+width:180px;
+height:2px;
+
+background:linear-gradient(
+90deg,
+white,
+rgba(255,255,255,0)
+);
+
+transform:rotate(25deg);
+
+animation:shoot 1.2s linear forwards;
+
+}
+
+@keyframes shoot{
+
+0%{
+transform:translate(0,0) rotate(25deg);
+opacity:1;
+}
+
+100%{
+transform:translate(-700px,700px) rotate(25deg);
+opacity:0;
+}
+
+}
+
+</style>
 </head>
 
 <body>
 
+<div id="scene"></div>
+
 <script>
 
+const scene=document.getElementById("scene")
+
 const words=[
+
 "Anh yêu em nhiều lắm",
-"Bé yêu của anh ơi",
-"Thương thương",
+"Bé yêu của anh",
+"Thương em",
 "Moah",
 "Có anh đây rồi",
-"Đừng buồn nữa nhé"
-];
+"Đừng buồn nhé",
+"Thương Thương"
 
-function createText(){
+]
 
-let text=document.createElement("div");
-text.className="text";
+/* tạo chữ trong không gian */
 
-text.innerText=words[Math.floor(Math.random()*words.length)];
+for(let i=0;i<80;i++){
 
-text.style.left=Math.random()*100+"vw";
+let w=document.createElement("div")
 
-text.style.animationDuration=(3+Math.random()*5)+"s";
+w.className="word"
 
-text.style.fontSize=(20+Math.random()*40)+"px";
+w.innerText=words[Math.floor(Math.random()*words.length)]
 
-document.body.appendChild(text);
+w.style.left=Math.random()*window.innerWidth+"px"
+w.style.top=Math.random()*window.innerHeight+"px"
 
-setTimeout(()=>{
-text.remove();
-},8000);
+let z=Math.random()*2000-1000
+
+w.style.transform="translateZ("+z+"px)"
+
+w.style.fontSize=(18+Math.random()*30)+"px"
+
+scene.appendChild(w)
 
 }
 
-setInterval(createText,300);
+/* xoay 3D */
+
+let rx=0
+let ry=0
+
+let lx=0
+let ly=0
+
+function rotate(dx,dy){
+
+ry+=dx*0.2
+rx-=dy*0.2
+
+scene.style.transform=
+"rotateX("+rx+"deg) rotateY("+ry+"deg)"
+
+}
+
+/* chuột */
+
+document.addEventListener("mousedown",e=>{
+
+lx=e.clientX
+ly=e.clientY
+
+document.onmousemove=ev=>{
+
+let dx=ev.clientX-lx
+let dy=ev.clientY-ly
+
+rotate(dx,dy)
+
+lx=ev.clientX
+ly=ev.clientY
+
+}
+
+})
+
+document.addEventListener("mouseup",()=>{
+
+document.onmousemove=null
+
+})
+
+/* mobile */
+
+document.addEventListener("touchstart",e=>{
+
+let t=e.touches[0]
+
+lx=t.clientX
+ly=t.clientY
+
+})
+
+document.addEventListener("touchmove",e=>{
+
+let t=e.touches[0]
+
+let dx=t.clientX-lx
+let dy=t.clientY-ly
+
+rotate(dx,dy)
+
+lx=t.clientX
+ly=t.clientY
+
+})
+
+/* tim */
+
+function hearts(x,y){
+
+for(let i=0;i<15;i++){
+
+let h=document.createElement("div")
+
+h.className="heart"
+
+h.innerHTML="❤"
+
+h.style.left=(x+Math.random()*60-30)+"px"
+h.style.top=(y+Math.random()*60-30)+"px"
+
+h.style.fontSize=(18+Math.random()*18)+"px"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),2500)
+
+}
+
+}
+
+document.addEventListener("click",e=>{
+
+hearts(e.clientX,e.clientY)
+
+})
+
+/* sao băng */
+
+function star(){
+
+let s=document.createElement("div")
+
+s.className="star"
+
+s.style.top=Math.random()*window.innerHeight*0.6+"px"
+s.style.left=window.innerWidth+"px"
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),1200)
+
+}
+
+setInterval(star,1400)
 
 </script>
 
