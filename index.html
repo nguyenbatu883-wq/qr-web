@@ -2,11 +2,75 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>QR Page</title>
+<title>Love Page</title>
+
+<style>
+body{
+background:black;
+overflow:hidden;
+margin:0;
+}
+
+.text{
+position:absolute;
+color:#ff2a7f;
+font-size:30px;
+font-weight:bold;
+animation:fall linear infinite;
+text-shadow:0 0 10px #ff2a7f,0 0 20px #ff2a7f;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+</style>
+
 </head>
 
 <body>
-<h1>Trang web từ QR</h1>
-<p>Nếu bạn thấy trang này nghĩa là QR đã hoạt động.</p>
+
+<script>
+
+const words=[
+"Anh yêu em nhiều lắm",
+"Bé yêu của anh ơi",
+"Thương thương",
+"Moah",
+"Có anh đây rồi",
+"Đừng buồn nữa nhé"
+];
+
+function createText(){
+
+let text=document.createElement("div");
+text.className="text";
+
+text.innerText=words[Math.floor(Math.random()*words.length)];
+
+text.style.left=Math.random()*100+"vw";
+
+text.style.animationDuration=(3+Math.random()*5)+"s";
+
+text.style.fontSize=(20+Math.random()*40)+"px";
+
+document.body.appendChild(text);
+
+setTimeout(()=>{
+text.remove();
+},8000);
+
+}
+
+setInterval(createText,300);
+
+</script>
+
 </body>
 </html>
